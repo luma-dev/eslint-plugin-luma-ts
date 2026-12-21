@@ -10,6 +10,7 @@ import noTsPrivate from "../src/rules/no-ts-private";
 import noTypeAssertionAllowXstate from "../src/rules/no-type-assertion-allow-xstate";
 import requireObjectFreeze from "../src/rules/require-object-freeze";
 import noIfWithoutElse from "../src/rules/no-if-without-else";
+import noUseState from "../src/rules/no-use-state";
 
 describe("index exports", () => {
   it("exports all rules", () => {
@@ -24,6 +25,7 @@ describe("index exports", () => {
       "no-type-assertion-allow-xstate": noTypeAssertionAllowXstate,
       "require-object-freeze": requireObjectFreeze,
       "no-if-without-else": noIfWithoutElse,
+      "no-use-state": noUseState,
     });
   });
 

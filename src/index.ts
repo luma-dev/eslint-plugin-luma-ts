@@ -8,6 +8,7 @@ import noTsPrivate from "./rules/no-ts-private";
 import noTypeAssertionAllowXstate from "./rules/no-type-assertion-allow-xstate";
 import requireObjectFreeze from "./rules/require-object-freeze";
 import noIfWithoutElse from "./rules/no-if-without-else";
+import noUseState from "./rules/no-use-state";
 import type { TSESLint } from "@typescript-eslint/utils";
 
 export const rules = {
@@ -21,12 +22,14 @@ export const rules = {
   "no-type-assertion-allow-xstate": noTypeAssertionAllowXstate,
   "require-object-freeze": requireObjectFreeze,
   "no-if-without-else": noIfWithoutElse,
+  "no-use-state": noUseState,
 };
 
 // Rules intentionally excluded from `configs.recommended` (opt-in only).
 // tests/index.test.ts checks that recommended covers every other rule.
 export const optInRules: ReadonlyArray<keyof typeof rules> = [
   "no-type-assertion-allow-xstate",
+  "no-use-state",
 ];
 
 const plugin = {

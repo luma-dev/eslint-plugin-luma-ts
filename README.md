@@ -500,3 +500,41 @@ See [docs](docs/rules/no-if-without-else.md) for details.
   'luma-ts/no-if-without-else': 'error'
 }
 ```
+
+### `no-use-state`
+
+Allows at most one `useState` per component or hook. Related state should be modeled as a single tagged union (one `useState` or `useReducer`) so that invalid combinations cannot be represented.
+
+Not included in `recommended`.
+
+**Valid:**
+
+```typescript
+type State =
+  | { readonly kind: "idle" }
+  | { readonly kind: "loading" }
+  | { readonly kind: "loaded"; readonly data: Data };
+
+function C() {
+  const [state, setState] = useState<State>({ kind: "idle" });
+}
+```
+
+**Invalid:**
+
+```typescript
+function C() {
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState<Data | null>(null); // second useState
+}
+```
+
+This rule has no configuration options. See [docs](docs/rules/no-use-state.md) for details.
+
+**Example configuration:**
+
+```javascript
+{
+  'luma-ts/no-use-state': 'error'
+}
+```
