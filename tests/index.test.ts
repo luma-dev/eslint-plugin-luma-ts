@@ -8,6 +8,7 @@ import noDate from "../src/rules/no-date";
 import noString from "../src/rules/no-string";
 import noTsPrivate from "../src/rules/no-ts-private";
 import noTypeAssertionAllowXstate from "../src/rules/no-type-assertion-allow-xstate";
+import noUseState from "../src/rules/no-use-state";
 
 describe("index exports", () => {
   it("exports all rules", () => {
@@ -20,6 +21,7 @@ describe("index exports", () => {
       "no-string": noString,
       "no-ts-private": noTsPrivate,
       "no-type-assertion-allow-xstate": noTypeAssertionAllowXstate,
+      "no-use-state": noUseState,
     });
   });
 
